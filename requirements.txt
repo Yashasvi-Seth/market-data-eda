@@ -1,0 +1,7 @@
+# Requirements for the project
+pandas
+yfinance
+matplotlib
+numpy
+
+# pip install -r requirements.txt
