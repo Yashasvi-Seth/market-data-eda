@@ -2,3 +2,20 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .DS_Store
+
+# Data files
+data/
+data/raw/
+data/processed/
+*.csv
+
+# Python junk
+__pycache__/
+*.pyc
+
+# Env
+.env
+.venv/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
