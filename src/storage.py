@@ -1,3 +1,5 @@
+# This file handles saving and loading of market data
+# It saves raw data to data/raw and processed data to data/processed
 import pandas as pd
 import pathlib
 import logging

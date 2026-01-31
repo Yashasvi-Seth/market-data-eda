@@ -2,12 +2,11 @@
 # Data from 2020 till present 
 # this will be saved in the data/raw folder
 import logging
-
-from matplotlib import ticker
 import yfinance as yf
-import datetime
+from datetime import datetime
 import pandas as pd
 import pathlib
+from src.storage import save_raw_data
 
 
 # Setup logging (you control verbosity later)
@@ -33,10 +32,10 @@ def get_data(
 
     try: # Default to last 5 years if no dates provided
         if start is None:
-            start_dt = datetime.datetime(datetime.now().year - 5, 1, 1)
+            start_dt = datetime(datetime.now().year - 5, 1, 1)
             start = start_dt.strftime('%Y-%m-%d')
         if end is None:
-            end = datetime.datetime.now().strftime('%Y-%m-%d')
+            end = datetime.now().strftime('%Y-%m-%d')
         
         # Log the fetching process
         logger.info(f"Fetching {ticker} from {start} to {end}")
@@ -56,7 +55,7 @@ def get_data(
         # Clean and standardize DataFrame
         if isinstance(df.columns, pd.MultiIndex):
             # drop the top level if MultiIndex
-            df.columns = df.columns.droplevel(0)
+            df.columns = df.columns.get_level_values(0)
         
         # Standardize column names
         df.columns = (
@@ -65,13 +64,18 @@ def get_data(
         )
 
         # Keep only expected columns
-        expected_cols = ['open', 'high', 'low', 'close', 'volume', 'adj_close']
+        expected_cols = ['open', 'high', 'low', 'close', 'volume']
         df = df[expected_cols]
 
         df.index = pd.to_datetime(df.index)
         df.index.name = 'date'
         df = df.sort_index()
 
+        # Save raw data to CSV 
+        filename = f"{ticker.upper()}.csv"
+        save_raw_data(df, filename)
+
+        logger.info(f"Data for {ticker} fetched and saved successfully.")
         return df
 
     except Exception as e:
